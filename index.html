@@ -136,7 +136,7 @@ footer p{color:var(--soft)}
     </div>
   </div>
   <figure class="print">
-    <span class="tape top" aria-hidden="true"></span>
+    <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
     <img src="img/portrait.jpg" alt="Pénélope et Arthur marchant main dans la main sous les arbres" width="1000" height="1502">
     <figcaption>Pénélope &amp; Arthur</figcaption>
   </figure>
@@ -185,7 +185,7 @@ footer p{color:var(--soft)}
       <div class="tile">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>
         <h3>Dormir</h3>
-        <p>Gîtes, chambres d’hôtes et hôtels ne manquent pas autour de Lisieux, Pont-l’Évêque et Honfleur.</p>
+        <p>Plusieurs logements se trouvent tout près du château. Lisieux, à quelques minutes, compte aussi de nombreux hôtels.</p>
         <p class="k">Le 1er mai est un week-end prisé : pensez à réserver tôt.</p>
       </div>
     </div>
@@ -193,21 +193,11 @@ footer p{color:var(--soft)}
 </section>
 
 <section class="band green" id="repas">
-  <div class="wrap split">
+  <div class="wrap">
     <div>
       <h2>Préférences culinaires</h2>
       <p class="lede">Pour que chacun se régale, dites-nous ce que vous mangez ou non. Le formulaire prend une minute.</p>
       <a class="btn" id="formBtn" href="#repas">Remplir le formulaire</a>
-    </div>
-    <div class="menu">
-      <p class="mt">Menu</p>
-      <ul>
-        <li>Végétarien ou végan</li>
-        <li>Sans gluten, sans lactose</li>
-        <li>Allergies alimentaires</li>
-        <li>Menu enfant</li>
-      </ul>
-      <p class="mf">Une réponse par invité</p>
     </div>
   </div>
 </section>
@@ -291,14 +281,20 @@ footer p{color:var(--soft)}
   };
   document.querySelectorAll('.spray').forEach(el => { el.innerHTML = spray(); });
 
-  // Scotch : ruban mat translucide aux bords dentelés
+  // Scotch : washi tape vert sauge imprimé d'eucalyptus
   const tape = (k) => {
-    const W = 128, H = 34, n = 7, t = 2.6;
+    const W = 132, H = 34, n = 8, t = 3;
     let d = `M${t} 0 L${W - t} 0`;
     for (let i = 1; i <= n; i++) d += ` L${(i % 2 ? W : W - t).toFixed(1)} ${(H * i / n).toFixed(1)}`;
     d += ` L${t} ${H}`;
     for (let i = n - 1; i >= 0; i--) d += ` L${(i % 2 ? 0 : t).toFixed(1)} ${(H * i / n).toFixed(1)}`;
-    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="tg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8" stop-opacity=".82"/><stop offset=".45" stop-color="#efe7d6" stop-opacity=".7"/><stop offset="1" stop-color="#e4d8c2" stop-opacity=".78"/></linearGradient><linearGradient id="ts${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="${d} Z" fill="url(#tg${k})"/><path d="${d} Z" fill="url(#ts${k})"/><path d="M8 ${H * .3} Q${W * .4} ${H * .22} ${W - 10} ${H * .34}" stroke="#fff" stroke-opacity=".5" stroke-width="1" fill="none"/><path d="M10 ${H * .74} Q${W * .55} ${H * .82} ${W - 8} ${H * .7}" stroke="#bfae8e" stroke-opacity=".25" stroke-width="1" fill="none"/></svg>`;
+    let leaves = '';
+    for (let x = 10; x < W - 6; x += 18) {
+      const y = 9 + ((x / 18) % 2) * 15;
+      const a = ((x / 18) % 2 ? 35 : -35);
+      leaves += `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-6 0 L6 0" stroke="#6f8d66" stroke-opacity=".55" stroke-width=".7"/><ellipse cx="-2.6" cy="-2.6" rx="2.6" ry="1.7" fill="#6f8d66" fill-opacity=".55"/><ellipse cx="2.4" cy="2.4" rx="2.6" ry="1.7" fill="#86a07c" fill-opacity=".55"/><ellipse cx="5.6" cy="-1.6" rx="2" ry="1.3" fill="#6f8d66" fill-opacity=".45"/></g>`;
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><clipPath id="tc${k}"><path d="${d} Z"/></clipPath><linearGradient id="tg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8eee0" stop-opacity=".9"/><stop offset="1" stop-color="#d7e0cc" stop-opacity=".85"/></linearGradient><linearGradient id="ts${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".4"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#tc${k})"><rect width="${W}" height="${H}" fill="url(#tg${k})"/>${leaves}<rect width="${W}" height="${H}" fill="url(#ts${k})"/><rect y="0" width="${W}" height="1.2" fill="#fff" fill-opacity=".6"/></g></svg>`;
   };
   document.querySelectorAll('.tape').forEach((el, i) => { el.innerHTML = tape(i); });
   const leafIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); leafIO.unobserve(e.target); } }), {threshold: .25});
