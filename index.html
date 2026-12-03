@@ -42,12 +42,12 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .spray.tr{top:0;right:0;transform:scaleX(-1)}
 .spray.bl{bottom:0;left:0;transform:scaleY(-1)}
 .leafy{position:relative;overflow:hidden}
-.leafy>.wrap,footer>p{position:relative;z-index:1}
+.leafy>.wrap,footer>p,.leafy>.print{position:relative;z-index:1}
 .leafy>.spray{width:clamp(120px,24vw,250px);opacity:.9}
 .leafy>.spray.small{width:clamp(100px,16vw,180px)}
 .names{font:400 clamp(44px,8vw,78px)/1 Italiana,Georgia,serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px;text-wrap:balance}
 .names .n{display:block}
-.names .amp{display:block;font:400 .62em/1 Italiana,Georgia,serif;color:var(--sage);margin:.12em 0 .08em}
+.names .amp{display:block;font:500 .7em/1 "Cormorant Garamond",Garamond,Georgia,serif;color:var(--sage);margin:.06em 0 .04em}
 .date{font:400 clamp(24px,3.4vw,32px)/1.1 Italiana,serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 14px}
 .where{font:500 italic clamp(19px,2.4vw,23px)/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 26px}
 .count{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);flex-wrap:wrap;margin:0 0 26px}
@@ -61,16 +61,19 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .print{position:relative;justify-self:center;width:min(100%,440px);background:#fbf8f3;padding:14px 14px 54px;transform:rotate(2.2deg);box-shadow:0 2px 4px rgba(60,40,20,.12),0 30px 50px -30px rgba(60,40,20,.55)}
 .print img{width:100%;height:auto}
 .print figcaption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:500 italic 20px/1 "Cormorant Garamond",serif;color:#5e4a3a}
-.tape{position:absolute;top:2px;width:110px;height:30px;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%,rgba(0,0,0,.04)),repeating-linear-gradient(90deg,rgba(111,141,102,.18) 0 2px,transparent 2px 7px),rgba(226,214,192,.82);box-shadow:0 1px 2px rgba(60,40,20,.15);clip-path:polygon(2% 0,98% 0,100% 14%,97% 28%,100% 43%,97% 57%,100% 71%,97% 86%,99% 100%,1% 100%,0 86%,3% 71%,0 57%,3% 43%,0 28%,3% 14%);backdrop-filter:blur(1px)}
-.tape.l{left:-30px;transform:rotate(-38deg)}
-.tape.r{right:-30px;transform:rotate(38deg)}
+.tape{position:absolute;z-index:2;width:128px;height:34px;filter:drop-shadow(0 1px 1.2px rgba(60,40,20,.28)) drop-shadow(0 4px 6px rgba(60,40,20,.08))}
+.tape svg{display:block;width:100%;height:100%;overflow:visible}
+.tape.top{top:-16px;left:50%;margin-left:-64px;transform:rotate(-3deg)}
+.tape.l{top:-6px;left:-34px;transform:rotate(-40deg)}
+.tape.r{top:-6px;right:-34px;transform:rotate(38deg)}
 .prog{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .prog li{display:grid;grid-template-columns:minmax(92px,max-content) minmax(0,1fr);gap:clamp(18px,5vw,56px);align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
 .prog time{font:400 clamp(36px,5vw,48px)/1 Italiana,serif;color:var(--sage);white-space:nowrap}
 .prog p{color:var(--soft);margin:0}
-.photo-band{position:relative;margin:0;height:clamp(300px,52vw,620px);overflow:hidden;background:#222}
-.photo-band img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 55%}
-.photo-band figcaption{position:absolute;left:max(5vw,16px);bottom:clamp(18px,3vw,36px);color:#fff;font:400 clamp(28px,4.6vw,46px)/1.05 Italiana,serif;text-transform:uppercase;letter-spacing:.03em;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.photo-band{padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(40px,6vw,80px);display:grid;place-items:center}
+.print.wide{width:min(100%,920px);transform:rotate(-1.4deg);padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) clamp(52px,7vw,78px)}
+.print.wide img{width:100%;height:auto}
+.print.wide figcaption{bottom:clamp(14px,2.2vw,24px);font:400 clamp(26px,4vw,40px)/1 Italiana,serif;text-transform:uppercase;letter-spacing:.06em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
 .tile{background:var(--card);padding:24px 24px 20px;box-shadow:0 1px 2px rgba(60,40,20,.06)}
 .tile p:last-child{margin-bottom:0}
@@ -91,10 +94,14 @@ footer{text-align:center;padding:56px max(5vw,16px) 64px;border-top:1px solid va
 footer .names{font-size:clamp(34px,6vw,52px);margin-bottom:8px}
 footer p{color:var(--soft)}
 @media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}.print{width:min(86%,400px);margin-top:10px}.split{grid-template-columns:minmax(0,1fr)}.envelope{max-width:360px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.leaf{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.leaf,.sway,.sway .twig{animation:none!important}}
 .leaf{transform-box:fill-box;transform-origin:center bottom;animation:grow 1s ease-out both}
 .leaf{animation-play-state:paused}
 .in .leaf{animation-play-state:running}
+.sway{transform-box:view-box;transform-origin:0 0;animation:sway var(--d,7s) ease-in-out infinite alternate}
+.sway .twig{transform-box:fill-box;transform-origin:0 0;animation:sway2 var(--d2,4s) ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.2deg)}to{transform:rotate(2.6deg)}}
+@keyframes sway2{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
 </head>
@@ -129,7 +136,7 @@ footer p{color:var(--soft)}
     </div>
   </div>
   <figure class="print">
-    <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+    <span class="tape top" aria-hidden="true"></span>
     <img src="img/portrait.jpg" alt="Pénélope et Arthur marchant main dans la main sous les arbres" width="1000" height="1502">
     <figcaption>Pénélope &amp; Arthur</figcaption>
   </figure>
@@ -148,10 +155,14 @@ footer p{color:var(--soft)}
   </div>
 </section>
 
-<figure class="photo-band">
-  <img src="img/course.jpg" alt="Pénélope et Arthur courant main dans la main dans une rue ensoleillée" width="1600" height="1066" loading="lazy">
-  <figcaption>On vous attend</figcaption>
-</figure>
+<section class="photo-band leafy">
+  <svg class="spray br small" viewBox="0 0 300 260" aria-hidden="true"></svg>
+  <figure class="print wide">
+    <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+    <img src="img/course.jpg" alt="Pénélope et Arthur courant main dans la main dans une rue ensoleillée" width="1600" height="1066" loading="lazy">
+    <figcaption>On vous attend</figcaption>
+  </figure>
+</section>
 
 <section class="band leafy" id="infos">
   <svg class="spray bl" viewBox="0 0 300 260" aria-hidden="true"></svg>
@@ -270,13 +281,26 @@ footer p{color:var(--soft)}
     return s;
   };
   const spray = () => {
-    let s = '';
-    s += branch(-10, 20, 0.12, 300, 11);
-    s += branch(-10, 0, 1.15, 250, 9);
-    s += branch(10, -10, 0.6, 220, 8);
-    return s;
+    const d = (6 + rnd() * 3).toFixed(1);
+    const tw = (a) => `<g class="twig" style="--d2:${(3.2 + rnd() * 2.4).toFixed(1)}s;animation-delay:-${(rnd() * 3).toFixed(1)}s">${a}</g>`;
+    let s = `<g class="sway" style="--d:${d}s;animation-delay:-${(rnd() * 4).toFixed(1)}s">`;
+    s += tw(branch(-10, 20, 0.12, 300, 11));
+    s += tw(branch(-10, 0, 1.15, 250, 9));
+    s += tw(branch(10, -10, 0.6, 220, 8));
+    return s + '</g>';
   };
   document.querySelectorAll('.spray').forEach(el => { el.innerHTML = spray(); });
+
+  // Scotch : ruban mat translucide aux bords dentelés
+  const tape = (k) => {
+    const W = 128, H = 34, n = 7, t = 2.6;
+    let d = `M${t} 0 L${W - t} 0`;
+    for (let i = 1; i <= n; i++) d += ` L${(i % 2 ? W : W - t).toFixed(1)} ${(H * i / n).toFixed(1)}`;
+    d += ` L${t} ${H}`;
+    for (let i = n - 1; i >= 0; i--) d += ` L${(i % 2 ? 0 : t).toFixed(1)} ${(H * i / n).toFixed(1)}`;
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="tg${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8" stop-opacity=".82"/><stop offset=".45" stop-color="#efe7d6" stop-opacity=".7"/><stop offset="1" stop-color="#e4d8c2" stop-opacity=".78"/></linearGradient><linearGradient id="ts${k}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="${d} Z" fill="url(#tg${k})"/><path d="${d} Z" fill="url(#ts${k})"/><path d="M8 ${H * .3} Q${W * .4} ${H * .22} ${W - 10} ${H * .34}" stroke="#fff" stroke-opacity=".5" stroke-width="1" fill="none"/><path d="M10 ${H * .74} Q${W * .55} ${H * .82} ${W - 8} ${H * .7}" stroke="#bfae8e" stroke-opacity=".25" stroke-width="1" fill="none"/></svg>`;
+  };
+  document.querySelectorAll('.tape').forEach((el, i) => { el.innerHTML = tape(i); });
   const leafIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); leafIO.unobserve(e.target); } }), {threshold: .25});
   document.querySelectorAll('.leafy').forEach(el => leafIO.observe(el));
 
