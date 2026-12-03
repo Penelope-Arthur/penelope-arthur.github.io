@@ -47,7 +47,8 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .leafy>.spray.small{width:clamp(100px,16vw,180px)}
 .names{font:400 clamp(44px,8vw,78px)/1 Italiana,Georgia,serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px;text-wrap:balance}
 .names .n{display:block}
-.names .amp{display:block;font:500 .7em/1 "Cormorant Garamond",Garamond,Georgia,serif;color:var(--sage);margin:.06em 0 .04em}
+.et{font-family:"Cormorant Garamond",Garamond,Georgia,serif;font-weight:500;font-style:normal;color:var(--sage);text-transform:none;letter-spacing:0;font-size:1.08em}
+.names .amp{display:block;font-size:.7em;line-height:1;margin:.06em 0 .04em}
 .date{font:400 clamp(24px,3.4vw,32px)/1.1 Italiana,serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 14px}
 .where{font:500 italic clamp(19px,2.4vw,23px)/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 26px}
 .count{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);flex-wrap:wrap;margin:0 0 26px}
@@ -61,7 +62,6 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .print{position:relative;justify-self:center;width:min(100%,440px);background:#fbf8f3;padding:14px 14px 60px;transform:rotate(2.2deg);box-shadow:0 2px 4px rgba(60,40,20,.12),0 30px 50px -30px rgba(60,40,20,.55)}
 .print img{width:100%;height:auto}
 .print figcaption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:400 clamp(22px,3vw,28px)/1 Italiana,serif;text-transform:uppercase;letter-spacing:.06em;color:#5e4a3a}
-.print figcaption .ca{font:500 1.1em/1 "Cormorant Garamond",Garamond,Georgia,serif;color:#6f8d66;text-transform:none;letter-spacing:0}
 .tape{position:absolute;z-index:2;width:128px;height:34px;filter:drop-shadow(0 1px 1.2px rgba(60,40,20,.28)) drop-shadow(0 4px 6px rgba(60,40,20,.08))}
 .tape svg{display:block;width:100%;height:100%;overflow:visible}
 .tape.top{top:-16px;left:50%;margin-left:-64px;transform:rotate(-3deg)}
@@ -69,12 +69,19 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .tape.r{top:-6px;right:-34px;transform:rotate(38deg)}
 .prog{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .prog li{display:grid;grid-template-columns:minmax(92px,max-content) minmax(0,1fr);gap:clamp(18px,5vw,56px);align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
+.prog li.day{display:block;padding:26px 0 6px;border-bottom:0;font:400 22px/1.2 Italiana,serif;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+.prog li.day+li{border-top:0}
 .prog time{font:400 clamp(36px,5vw,48px)/1 Italiana,serif;color:var(--sage);white-space:nowrap}
 .prog p{color:var(--soft);margin:0}
 .photo-band{padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(40px,6vw,80px);display:grid;place-items:center}
 .print.wide{width:min(100%,920px);transform:rotate(-1.4deg);padding:clamp(10px,1.6vw,18px) clamp(10px,1.6vw,18px) clamp(52px,7vw,78px)}
 .print.wide img{width:100%;height:auto}
 .print.wide figcaption{bottom:clamp(14px,2.2vw,24px)}
+.infohead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
+.infohead .lede{margin-bottom:0}
+.print.castle{width:min(100%,460px);transform:rotate(1.8deg)}
+.print.castle img{width:100%;height:auto}
+@media(max-width:780px){.infohead{grid-template-columns:minmax(0,1fr)}.print.castle{width:min(92%,420px)}}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px}
 .tile{background:var(--card);padding:24px 24px 20px;box-shadow:0 1px 2px rgba(60,40,20,.06)}
 .tile p:last-child{margin-bottom:0}
@@ -111,7 +118,7 @@ footer p{color:var(--soft)}
 <div class="page">
 <nav aria-label="Sections">
   <div class="wrap">
-    <a class="mono" href="#accueil">P &amp; A</a>
+    <a class="mono" href="#accueil">P <span class="et">&amp;</span> A</a>
     <a class="l" href="#programme">Programme</a>
     <a class="l" href="#infos">Infos pratiques</a>
     <a class="l" href="#repas">Repas</a>
@@ -123,7 +130,7 @@ footer p{color:var(--soft)}
   <div class="card in">
     <svg class="spray tl" viewBox="0 0 300 260" aria-hidden="true"></svg>
     <svg class="spray br" viewBox="0 0 300 260" aria-hidden="true"></svg>
-    <h1 class="names"><span class="n">Pénélope</span><span class="amp" aria-label="et">&amp;</span><span class="n">Arthur</span></h1>
+    <h1 class="names"><span class="n">Pénélope</span><span class="amp et" aria-label="et">&amp;</span><span class="n">Arthur</span></h1>
     <p class="date">Samedi 1er mai 2027</p>
     <p class="where">Château d’Hermival<br>14100 Hermival-les-Vaux</p>
     <div class="count" aria-live="polite" id="count">
@@ -139,7 +146,7 @@ footer p{color:var(--soft)}
   <figure class="print">
     <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
     <img src="img/portrait.jpg" alt="Pénélope et Arthur marchant main dans la main sous les arbres" width="1000" height="1502">
-    <figcaption>Pénélope <span class="ca">&amp;</span> Arthur</figcaption>
+    <figcaption>Pénélope <span class="et">&amp;</span> Arthur</figcaption>
   </figure>
 </header>
 
@@ -147,11 +154,14 @@ footer p{color:var(--soft)}
   <svg class="spray tr" viewBox="0 0 300 260" aria-hidden="true"></svg>
   <div class="wrap">
     <h2>Le programme</h2>
-    <p class="lede">Samedi 1er mai 2027. Un faire-part détaillé suivra avec le déroulé complet du week-end.</p>
+    <p class="lede">Le programme détaillé du week-end.</p>
     <ol class="prog">
-      <li><time>16h00</time><div><h3>Cérémonie religieuse</h3><p>À l’église. Merci d’arriver un quart d’heure en avance.</p></div></li>
+      <li class="day">Samedi 1er mai</li>
+      <li><time>16h00</time><div><h3>Cérémonie religieuse</h3><p>À l’église. Pensez à arriver un peu en avance.</p></div></li>
       <li><time>18h00</time><div><h3>Cocktail</h3><p>Au Château d’Hermival, dans le parc.</p></div></li>
       <li><time>20h00</time><div><h3>Dîner</h3><p>Au château, suivi de la soirée.</p></div></li>
+      <li class="day">Dimanche 2 mai</li>
+      <li><time>11h00</time><div><h3>Brunch</h3><p>Rendez-vous au château pour un dernier moment ensemble.</p></div></li>
     </ol>
   </div>
 </section>
@@ -168,8 +178,17 @@ footer p{color:var(--soft)}
 <section class="band leafy" id="infos">
   <svg class="spray bl" viewBox="0 0 300 260" aria-hidden="true"></svg>
   <div class="wrap">
-    <h2>Infos pratiques</h2>
-    <p class="lede">Le château se trouve en Normandie, dans le pays d’Auge, à deux pas de Lisieux.</p>
+    <div class="infohead">
+      <div>
+        <h2>Infos pratiques</h2>
+        <p class="lede">Le château se trouve en Normandie, dans le pays d’Auge, à deux pas de Lisieux.</p>
+      </div>
+      <figure class="print castle">
+        <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
+        <img src="img/chateau.jpg" alt="Façade du Château d’Hermival" width="500" height="333" loading="lazy">
+        <figcaption>Château d’Hermival</figcaption>
+      </figure>
+    </div>
     <div class="grid">
       <div class="tile">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
@@ -227,7 +246,7 @@ footer p{color:var(--soft)}
 <footer class="leafy">
   <svg class="spray bl small" viewBox="0 0 300 260" aria-hidden="true"></svg>
   <svg class="spray br small" viewBox="0 0 300 260" aria-hidden="true"></svg>
-  <p class="names"><span class="n">Pénélope</span><span class="amp" aria-label="et">&amp;</span><span class="n">Arthur</span></p>
+  <p class="names"><span class="n">Pénélope</span><span class="amp et" aria-label="et">&amp;</span><span class="n">Arthur</span></p>
   <p>Samedi 1er mai 2027 · Château d’Hermival</p>
   <p><a href="https://www.birdpostal.com/fr/p/open-shared/1f0e9840-8bb6-6918-b82d-2b7f92bf4ba3">Répondre à l’invitation</a></p>
 </footer>
