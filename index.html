@@ -39,10 +39,15 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .spray{position:absolute;width:clamp(150px,30vw,260px);height:auto;pointer-events:none}
 .spray.tl{top:0;left:0}
 .spray.br{bottom:0;right:0;transform:rotate(180deg)}
+.spray.tr{top:0;right:0;transform:scaleX(-1)}
+.spray.bl{bottom:0;left:0;transform:scaleY(-1)}
+.leafy{position:relative;overflow:hidden}
+.leafy>.wrap,footer>p{position:relative;z-index:1}
+.leafy>.spray{width:clamp(120px,24vw,250px);opacity:.9}
+.leafy>.spray.small{width:clamp(100px,16vw,180px)}
 .names{font:400 clamp(44px,8vw,78px)/1 Italiana,Georgia,serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px;text-wrap:balance}
 .names .n{display:block}
-.names .amp{display:flex;align-items:center;justify-content:center;gap:14px;font:400 .42em/1 Italiana,Georgia,serif;color:var(--soft);margin:.22em 0 .2em}
-.names .amp::before,.names .amp::after{content:"";width:clamp(36px,8vw,70px);height:1px;background:currentColor;opacity:.6}
+.names .amp{display:block;font:400 .62em/1 Italiana,Georgia,serif;color:var(--sage);margin:.12em 0 .08em}
 .date{font:400 clamp(24px,3.4vw,32px)/1.1 Italiana,serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 14px}
 .where{font:500 italic clamp(19px,2.4vw,23px)/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 26px}
 .count{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);flex-wrap:wrap;margin:0 0 26px}
@@ -75,32 +80,26 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .green .lede{color:#d5dccf}
 .green .btn{background:#f8f2ea;border-color:#f8f2ea;color:#4f6a49}
 .split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,64px);align-items:center}
-.envelope{position:relative;aspect-ratio:4/3;background:#b69a78;box-shadow:0 26px 44px -28px rgba(0,0,0,.6);overflow:hidden}
-.envelope::before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 49.6%,rgba(0,0,0,.08) 50%) left/50% 100% no-repeat,linear-gradient(205deg,transparent 49.6%,rgba(0,0,0,.08) 50%) right/50% 100% no-repeat}
-.envelope .flap{position:absolute;left:0;right:0;top:0;height:58%;background:#f8f2ea;clip-path:polygon(0 0,100% 0,50% 100%)}
-.envelope .seal{position:absolute;left:50%;top:58%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#6f8d66;color:#f8f2ea;display:grid;place-items:center;font:400 20px/1 Italiana,serif;letter-spacing:.04em}
+.menu{justify-self:center;width:min(100%,340px);background:#f8f2ea;color:#5e4a3a;padding:34px 30px 28px;text-align:center;box-shadow:0 26px 44px -28px rgba(0,0,0,.55);outline:1px solid #dcd2c4;outline-offset:-10px}
+.menu .mt{font:400 34px/1 Italiana,serif;text-transform:uppercase;letter-spacing:.08em;margin:0 0 14px}
+.menu ul{list-style:none;margin:0 0 14px;padding:0}
+.menu li{font:500 italic 20px/1.3 "Cormorant Garamond",serif;padding:8px 0;border-bottom:1px solid #e6ddd0}
+.menu .mf{font-size:14px;color:#857261;margin:0}
+.btn.off{opacity:.55;pointer-events:none}
 .soon{display:inline-block;padding:10px 16px;border:1px dashed currentColor;border-radius:999px;font-size:15px;opacity:.85}
 footer{text-align:center;padding:56px max(5vw,16px) 64px;border-top:1px solid var(--line)}
 footer .names{font-size:clamp(34px,6vw,52px);margin-bottom:8px}
 footer p{color:var(--soft)}
 @media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}.print{width:min(86%,400px);margin-top:10px}.split{grid-template-columns:minmax(0,1fr)}.envelope{max-width:360px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vine .v{transition:none}.vine path.stem{transition:none}.btn{transition:none}.leaf{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.leaf{animation:none!important}}
 .leaf{transform-box:fill-box;transform-origin:center bottom;animation:grow 1s ease-out both}
-.vine{position:fixed;top:0;bottom:0;width:clamp(40px,9vw,120px);height:100vh;z-index:0;pointer-events:none}
-.vine.left{left:0}
-.vine.right{right:0;transform:scaleX(-1)}
-.vine .v{transform-box:fill-box;transform-origin:var(--o,center);transform:scale(0);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.3,1.2),opacity .5s}
-.vine .v.on{transform:scale(1);opacity:1}
-.vine path.stem{transition:stroke-dashoffset .4s linear}
-.page{position:relative;z-index:1}
-@media(max-width:600px){.vine{opacity:.6}}
+.leaf{animation-play-state:paused}
+.in .leaf{animation-play-state:running}
 @keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body>
 
-<svg class="vine left" id="vineL" aria-hidden="true"></svg>
-<svg class="vine right" id="vineR" aria-hidden="true"></svg>
 <div class="page">
 <nav aria-label="Sections">
   <div class="wrap">
@@ -113,7 +112,7 @@ footer p{color:var(--soft)}
 </nav>
 
 <header class="hero" id="accueil">
-  <div class="card">
+  <div class="card in">
     <svg class="spray tl" viewBox="0 0 300 260" aria-hidden="true"></svg>
     <svg class="spray br" viewBox="0 0 300 260" aria-hidden="true"></svg>
     <h1 class="names"><span class="n">Pénélope</span><span class="amp" aria-label="et">&amp;</span><span class="n">Arthur</span></h1>
@@ -136,7 +135,8 @@ footer p{color:var(--soft)}
   </figure>
 </header>
 
-<section class="band" id="programme">
+<section class="band leafy" id="programme">
+  <svg class="spray tr" viewBox="0 0 300 260" aria-hidden="true"></svg>
   <div class="wrap">
     <h2>Le programme</h2>
     <p class="lede">Samedi 1er mai 2027. Un faire-part détaillé suivra avec le déroulé complet du week-end.</p>
@@ -153,7 +153,8 @@ footer p{color:var(--soft)}
   <figcaption>On vous attend</figcaption>
 </figure>
 
-<section class="band" id="infos">
+<section class="band leafy" id="infos">
+  <svg class="spray bl" viewBox="0 0 300 260" aria-hidden="true"></svg>
   <div class="wrap">
     <h2>Infos pratiques</h2>
     <p class="lede">Le château se trouve en Normandie, dans le pays d’Auge, à deux pas de Lisieux.</p>
@@ -183,15 +184,26 @@ footer p{color:var(--soft)}
 <section class="band green" id="repas">
   <div class="wrap split">
     <div>
-      <h2>Vos préférences de repas</h2>
-      <p class="lede">Végétarien, sans gluten, allergie ou menu enfant : dites-nous tout via un court formulaire, une réponse par invité.</p>
-      <span class="soon">Le lien du formulaire arrive très vite</span>
+      <h2>Préférences culinaires</h2>
+      <p class="lede">Pour que chacun se régale, dites-nous ce que vous mangez ou non. Le formulaire prend une minute.</p>
+      <a class="btn" id="formBtn" href="#repas">Remplir le formulaire</a>
     </div>
-    <div class="envelope" aria-hidden="true"><div class="flap"></div><div class="seal">P&amp;A</div></div>
+    <div class="menu">
+      <p class="mt">Menu</p>
+      <ul>
+        <li>Végétarien ou végan</li>
+        <li>Sans gluten, sans lactose</li>
+        <li>Allergies alimentaires</li>
+        <li>Menu enfant</li>
+      </ul>
+      <p class="mf">Une réponse par invité</p>
+    </div>
   </div>
 </section>
 
-<section class="band" id="cadeaux">
+<section class="band leafy" id="cadeaux">
+  <svg class="spray tr" viewBox="0 0 300 260" aria-hidden="true"></svg>
+  <svg class="spray bl small" viewBox="0 0 300 260" aria-hidden="true"></svg>
   <div class="wrap">
     <h2>Cadeaux</h2>
     <p class="lede">Votre présence est notre plus beau cadeau. Pour celles et ceux qui souhaitent nous gâter, une cagnotte sera bientôt en ligne ici.</p>
@@ -210,7 +222,9 @@ footer p{color:var(--soft)}
   </div>
 </section>
 
-<footer>
+<footer class="leafy">
+  <svg class="spray bl small" viewBox="0 0 300 260" aria-hidden="true"></svg>
+  <svg class="spray br small" viewBox="0 0 300 260" aria-hidden="true"></svg>
   <p class="names"><span class="n">Pénélope</span><span class="amp" aria-label="et">&amp;</span><span class="n">Arthur</span></p>
   <p>Samedi 1er mai 2027 · Château d’Hermival</p>
   <p><a href="https://www.birdpostal.com/fr/p/open-shared/1f0e9840-8bb6-6918-b82d-2b7f92bf4ba3">Répondre à l’invitation</a></p>
@@ -263,66 +277,15 @@ footer p{color:var(--soft)}
     return s;
   };
   document.querySelectorAll('.spray').forEach(el => { el.innerHTML = spray(); });
+  const leafIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); leafIO.unobserve(e.target); } }), {threshold: .25});
+  document.querySelectorAll('.leafy').forEach(el => leafIO.observe(el));
+
+  // Lien du formulaire Google (à renseigner)
+  const FORM_URL = '';
+  const fb = document.getElementById('formBtn');
+  if (FORM_URL) fb.href = FORM_URL; else { fb.textContent = 'Formulaire bientôt en ligne'; fb.classList.add('off'); fb.setAttribute('aria-disabled', 'true'); }
 
 
-  // Végétation qui pousse le long des bords au fil du défilement
-  const vines = [document.getElementById('vineL'), document.getElementById('vineR')];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let stems = [];
-  const buildVine = (svg, sd) => {
-    const W = svg.clientWidth, H = svg.clientHeight;
-    if (!W || !H) return;
-    seed = sd;
-    const sc = Math.min(1, W / 110);
-    const pts = [];
-    const steps = 60;
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
-      const y = H - t * (H + 20);
-      const x = W * (.22 + .14 * Math.sin(t * 9 + sd) + .05 * Math.sin(t * 23));
-      pts.push([x, y, t]);
-    }
-    let out = `<path class="stem" d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L')}" fill="none" stroke="#7d8a62" stroke-width="${(1.8 * sc + .4).toFixed(1)}" stroke-linecap="round" opacity=".75"/>`;
-    pts.forEach((p, i) => {
-      if (i === 0 || i % 2) return;
-      const prev = pts[i - 1];
-      const ang = Math.atan2(p[1] - prev[1], p[0] - prev[0]);
-      const side = (i / 2) % 2 ? 1 : -1;
-      const n = 1 + (rnd() < .5 ? 1 : 0);
-      for (let k = 0; k < n; k++) {
-        const la = ang + side * (1 + rnd() * .5) + (k ? -side * .6 : 0);
-        const size = (11 + rnd() * 10) * sc + 4;
-        const lx = p[0] + Math.cos(la) * size * .95, ly = p[1] + Math.sin(la) * size * .95;
-        const col = greens[Math.floor(rnd() * greens.length)];
-        const rot = (la * 180 / Math.PI).toFixed(1);
-        out += `<g class="v" data-t="${p[2].toFixed(3)}" style="--o:${p[0].toFixed(1)}px ${p[1].toFixed(1)}px;transform-box:view-box"><ellipse cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" rx="${size.toFixed(1)}" ry="${(size * .62).toFixed(1)}" transform="rotate(${rot} ${lx.toFixed(1)} ${ly.toFixed(1)})" fill="${col}" opacity="${(.6 + rnd() * .3).toFixed(2)}"/></g>`;
-      }
-      if (i % 8 === 4) {
-        let berries = '';
-        for (let k = 0; k < 4; k++) berries += `<circle cx="${(p[0] + (rnd() - .3) * 16 * sc).toFixed(1)}" cy="${(p[1] + (rnd() - .5) * 16 * sc).toFixed(1)}" r="${((2 + rnd() * 2) * sc + .6).toFixed(1)}" fill="#c9d6bb" stroke="#86a07c" stroke-width=".8"/>`;
-        out += `<g class="v" data-t="${p[2].toFixed(3)}" style="--o:center">${berries}</g>`;
-      }
-    });
-    svg.innerHTML = out;
-    const stem = svg.querySelector('.stem');
-    const L = stem.getTotalLength();
-    stem.style.strokeDasharray = L;
-    stem.dataset.len = L;
-  };
-  const grow = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    const prog = reduce ? 1 : Math.min(1, .12 + .9 * (max > 0 ? scrollY / max : 1));
-    vines.forEach(svg => {
-      const stem = svg.querySelector('.stem');
-      if (stem) stem.style.strokeDashoffset = stem.dataset.len * (1 - prog);
-      svg.querySelectorAll('.v').forEach(el => el.classList.toggle('on', +el.dataset.t <= prog));
-    });
-  };
-  const rebuild = () => { buildVine(vines[0], 5); buildVine(vines[1], 23); grow(); };
-  const vineRO = new ResizeObserver(rebuild);
-  vineRO.observe(vines[0]);
-  let ticking = false;
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { grow(); ticking = false; }); } }, {passive: true});
 
   // Compte à rebours
   const tick = () => {
