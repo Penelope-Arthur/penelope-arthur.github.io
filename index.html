@@ -36,12 +36,13 @@ nav a.l{flex:none;text-decoration:none;font-size:15px;padding:12px 2px;color:var
 nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,5vw,72px) max(5vw,16px)}
 .card{position:relative;background:var(--card);padding:clamp(96px,14vw,150px) clamp(22px,5vw,56px) clamp(96px,13vw,140px);text-align:center;box-shadow:0 1px 2px rgba(60,40,20,.08),0 30px 50px -34px rgba(60,40,20,.45);overflow:hidden}
-.spray{position:absolute;width:clamp(170px,36vw,300px);height:auto;pointer-events:none}
+.spray{position:absolute;width:clamp(150px,30vw,260px);height:auto;pointer-events:none}
 .spray.tl{top:0;left:0}
 .spray.br{bottom:0;right:0;transform:rotate(180deg)}
-.pre{font:400 clamp(22px,3vw,28px)/1.1 Italiana,serif;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 12px}
 .names{font:400 clamp(44px,8vw,78px)/1 Italiana,Georgia,serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 18px;text-wrap:balance}
-.names span{color:var(--sage);font-family:"Cormorant Garamond",serif;font-style:italic;text-transform:none}
+.names .n{display:block}
+.names .amp{display:flex;align-items:center;justify-content:center;gap:14px;font:400 .42em/1 Italiana,Georgia,serif;color:var(--soft);margin:.22em 0 .2em}
+.names .amp::before,.names .amp::after{content:"";width:clamp(36px,8vw,70px);height:1px;background:currentColor;opacity:.6}
 .date{font:400 clamp(24px,3.4vw,32px)/1.1 Italiana,serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 14px}
 .where{font:500 italic clamp(19px,2.4vw,23px)/1.3 "Cormorant Garamond",Georgia,serif;margin:0 0 26px}
 .count{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);flex-wrap:wrap;margin:0 0 26px}
@@ -55,7 +56,9 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .print{position:relative;justify-self:center;width:min(100%,440px);background:#fbf8f3;padding:14px 14px 54px;transform:rotate(2.2deg);box-shadow:0 2px 4px rgba(60,40,20,.12),0 30px 50px -30px rgba(60,40,20,.55)}
 .print img{width:100%;height:auto}
 .print figcaption{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:500 italic 20px/1 "Cormorant Garamond",serif;color:#5e4a3a}
-.tape{position:absolute;top:-14px;left:50%;width:120px;height:30px;margin-left:-60px;background:color-mix(in srgb,var(--kraft) 70%,transparent);transform:rotate(-3deg)}
+.tape{position:absolute;top:2px;width:110px;height:30px;z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 40%,rgba(0,0,0,.04)),repeating-linear-gradient(90deg,rgba(111,141,102,.18) 0 2px,transparent 2px 7px),rgba(226,214,192,.82);box-shadow:0 1px 2px rgba(60,40,20,.15);clip-path:polygon(2% 0,98% 0,100% 14%,97% 28%,100% 43%,97% 57%,100% 71%,97% 86%,99% 100%,1% 100%,0 86%,3% 71%,0 57%,3% 43%,0 28%,3% 14%);backdrop-filter:blur(1px)}
+.tape.l{left:-30px;transform:rotate(-38deg)}
+.tape.r{right:-30px;transform:rotate(38deg)}
 .prog{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .prog li{display:grid;grid-template-columns:minmax(92px,max-content) minmax(0,1fr);gap:clamp(18px,5vw,56px);align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
 .prog time{font:400 clamp(36px,5vw,48px)/1 Italiana,serif;color:var(--sage);white-space:nowrap}
@@ -81,13 +84,24 @@ footer{text-align:center;padding:56px max(5vw,16px) 64px;border-top:1px solid va
 footer .names{font-size:clamp(34px,6vw,52px);margin-bottom:8px}
 footer p{color:var(--soft)}
 @media(max-width:780px){.hero{grid-template-columns:minmax(0,1fr)}.print{width:min(86%,400px);margin-top:10px}.split{grid-template-columns:minmax(0,1fr)}.envelope{max-width:360px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.leaf{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.vine .v{transition:none}.vine path.stem{transition:none}.btn{transition:none}.leaf{animation:none!important}}
 .leaf{transform-box:fill-box;transform-origin:center bottom;animation:grow 1s ease-out both}
+.vine{position:fixed;top:0;bottom:0;width:clamp(40px,9vw,120px);height:100vh;z-index:0;pointer-events:none}
+.vine.left{left:0}
+.vine.right{right:0;transform:scaleX(-1)}
+.vine .v{transform-box:fill-box;transform-origin:var(--o,center);transform:scale(0);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.3,1.2),opacity .5s}
+.vine .v.on{transform:scale(1);opacity:1}
+.vine path.stem{transition:stroke-dashoffset .4s linear}
+.page{position:relative;z-index:1}
+@media(max-width:600px){.vine{opacity:.6}}
 @keyframes grow{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
 </style>
 </head>
 <body>
 
+<svg class="vine left" id="vineL" aria-hidden="true"></svg>
+<svg class="vine right" id="vineR" aria-hidden="true"></svg>
+<div class="page">
 <nav aria-label="Sections">
   <div class="wrap">
     <a class="mono" href="#accueil">P &amp; A</a>
@@ -102,8 +116,7 @@ footer p{color:var(--soft)}
   <div class="card">
     <svg class="spray tl" viewBox="0 0 300 260" aria-hidden="true"></svg>
     <svg class="spray br" viewBox="0 0 300 260" aria-hidden="true"></svg>
-    <p class="pre">Save the date</p>
-    <h1 class="names">Pénélope <span>&amp;</span> Arthur</h1>
+    <h1 class="names"><span class="n">Pénélope</span><span class="amp" aria-label="et">&amp;</span><span class="n">Arthur</span></h1>
     <p class="date">Samedi 1er mai 2027</p>
     <p class="where">Château d’Hermival<br>14100 Hermival-les-Vaux</p>
     <div class="count" aria-live="polite" id="count">
@@ -117,7 +130,7 @@ footer p{color:var(--soft)}
     </div>
   </div>
   <figure class="print">
-    <span class="tape" aria-hidden="true"></span>
+    <span class="tape l" aria-hidden="true"></span><span class="tape r" aria-hidden="true"></span>
     <img src="img/portrait.jpg" alt="Pénélope et Arthur marchant main dans la main sous les arbres" width="1000" height="1502">
     <figcaption>Pénélope &amp; Arthur</figcaption>
   </figure>
@@ -198,10 +211,11 @@ footer p{color:var(--soft)}
 </section>
 
 <footer>
-  <p class="names">Pénélope <span>&amp;</span> Arthur</p>
+  <p class="names"><span class="n">Pénélope</span><span class="amp" aria-label="et">&amp;</span><span class="n">Arthur</span></p>
   <p>Samedi 1er mai 2027 · Château d’Hermival</p>
   <p><a href="https://www.birdpostal.com/fr/p/open-shared/1f0e9840-8bb6-6918-b82d-2b7f92bf4ba3">Répondre à l’invitation</a></p>
 </footer>
+</div>
 
 <script>
 {
@@ -249,6 +263,66 @@ footer p{color:var(--soft)}
     return s;
   };
   document.querySelectorAll('.spray').forEach(el => { el.innerHTML = spray(); });
+
+
+  // Végétation qui pousse le long des bords au fil du défilement
+  const vines = [document.getElementById('vineL'), document.getElementById('vineR')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stems = [];
+  const buildVine = (svg, sd) => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    seed = sd;
+    const sc = Math.min(1, W / 110);
+    const pts = [];
+    const steps = 60;
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const y = H - t * (H + 20);
+      const x = W * (.22 + .14 * Math.sin(t * 9 + sd) + .05 * Math.sin(t * 23));
+      pts.push([x, y, t]);
+    }
+    let out = `<path class="stem" d="M${pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L')}" fill="none" stroke="#7d8a62" stroke-width="${(1.8 * sc + .4).toFixed(1)}" stroke-linecap="round" opacity=".75"/>`;
+    pts.forEach((p, i) => {
+      if (i === 0 || i % 2) return;
+      const prev = pts[i - 1];
+      const ang = Math.atan2(p[1] - prev[1], p[0] - prev[0]);
+      const side = (i / 2) % 2 ? 1 : -1;
+      const n = 1 + (rnd() < .5 ? 1 : 0);
+      for (let k = 0; k < n; k++) {
+        const la = ang + side * (1 + rnd() * .5) + (k ? -side * .6 : 0);
+        const size = (11 + rnd() * 10) * sc + 4;
+        const lx = p[0] + Math.cos(la) * size * .95, ly = p[1] + Math.sin(la) * size * .95;
+        const col = greens[Math.floor(rnd() * greens.length)];
+        const rot = (la * 180 / Math.PI).toFixed(1);
+        out += `<g class="v" data-t="${p[2].toFixed(3)}" style="--o:${p[0].toFixed(1)}px ${p[1].toFixed(1)}px;transform-box:view-box"><ellipse cx="${lx.toFixed(1)}" cy="${ly.toFixed(1)}" rx="${size.toFixed(1)}" ry="${(size * .62).toFixed(1)}" transform="rotate(${rot} ${lx.toFixed(1)} ${ly.toFixed(1)})" fill="${col}" opacity="${(.6 + rnd() * .3).toFixed(2)}"/></g>`;
+      }
+      if (i % 8 === 4) {
+        let berries = '';
+        for (let k = 0; k < 4; k++) berries += `<circle cx="${(p[0] + (rnd() - .3) * 16 * sc).toFixed(1)}" cy="${(p[1] + (rnd() - .5) * 16 * sc).toFixed(1)}" r="${((2 + rnd() * 2) * sc + .6).toFixed(1)}" fill="#c9d6bb" stroke="#86a07c" stroke-width=".8"/>`;
+        out += `<g class="v" data-t="${p[2].toFixed(3)}" style="--o:center">${berries}</g>`;
+      }
+    });
+    svg.innerHTML = out;
+    const stem = svg.querySelector('.stem');
+    const L = stem.getTotalLength();
+    stem.style.strokeDasharray = L;
+    stem.dataset.len = L;
+  };
+  const grow = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const prog = reduce ? 1 : Math.min(1, .12 + .9 * (max > 0 ? scrollY / max : 1));
+    vines.forEach(svg => {
+      const stem = svg.querySelector('.stem');
+      if (stem) stem.style.strokeDashoffset = stem.dataset.len * (1 - prog);
+      svg.querySelectorAll('.v').forEach(el => el.classList.toggle('on', +el.dataset.t <= prog));
+    });
+  };
+  const rebuild = () => { buildVine(vines[0], 5); buildVine(vines[1], 23); grow(); };
+  const vineRO = new ResizeObserver(rebuild);
+  vineRO.observe(vines[0]);
+  let ticking = false;
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { grow(); ticking = false; }); } }, {passive: true});
 
   // Compte à rebours
   const tick = () => {
