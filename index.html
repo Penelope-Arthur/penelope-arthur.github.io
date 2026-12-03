@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mariage Pénélope & Arthur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tendre et élégant, beaucoup d'air
+   IDEA le faire-part en papier épais : guirlande d'eucalyptus, noms calligraphiés, carton imprimé
+   PICTURE une guirlande d'eucalyptus dessinée qui couronne les noms, feuilles répétées le long d'un arc
+   COLOUR blanc, vert eucalyptus profond #2f4a3a dominant, rose poudré #f3ddd5 en support, or #a87b32 en accent
+   TYPE Pinyon Script pour les noms, Cormorant Garamond pour les titres, Jost pour le texte
+   LAYOUT écran 1 : carton centré avec guirlande, noms, date, compte à rebours ; puis bandes pleine largeur ; mobile : tout empilé */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121a15);--ink:light-dark(#1d2a22,#eef1ec);--soft:light-dark(#5a6a60,#b5c2b9);--green:light-dark(#2f4a3a,#9cc2a8);--deep:light-dark(#2f4a3a,#1b2b21);--blush:light-dark(#f3ddd5,#2a2422);--gold:light-dark(#a87b32,#d9b26a);--line:light-dark(#dfe5e0,#2c3a31);--card:light-dark(#ffffff,#18231c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h2{font:600 clamp(32px,5vw,46px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0 0 8px;color:var(--green);text-wrap:balance}
+h3{font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 6px}
+p{margin:0 0 10px}
+.wrap{max-width:1080px;margin:0 auto}
+.band{padding:clamp(44px,6vw,88px) max(5vw,16px)}
+.lede{color:var(--soft);max-width:60ch;margin-bottom:28px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:6px 18px;padding:8px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav .mono{font:30px/1 "Pinyon Script",cursive;color:var(--green);text-decoration:none;margin-right:auto;flex:none;padding:6px 0}
+nav a.l{flex:none;text-decoration:none;font-size:15px;padding:12px 4px;color:var(--soft)}
+nav a.l:hover,nav a.l:focus-visible{color:var(--green)}
+.hero{text-align:center;padding:0 max(5vw,16px) clamp(40px,6vw,72px);background:linear-gradient(var(--bg) 0 60%,var(--blush) 60%)}
+.card{max-width:760px;margin:0 auto;background:var(--card);border:1px solid var(--line);padding:0 clamp(18px,5vw,56px) clamp(32px,5vw,52px);box-shadow:0 1px 0 var(--line),0 24px 48px -32px rgba(20,40,28,.35)}
+.garland{display:block;width:100%;height:auto;margin:0 auto -8px;max-width:620px}
+.pre{color:var(--soft);font-size:15px;margin:0}
+.names{font:clamp(58px,13vw,112px)/1 "Pinyon Script",cursive;color:var(--green);margin:6px 0 4px;font-weight:400}
+.names span{color:var(--gold);font-size:.6em;vertical-align:.15em;padding:0 .12em}
+.date{font:600 clamp(22px,3.4vw,30px)/1.2 "Cormorant Garamond",Georgia,serif;margin:8px 0 2px}
+.where{color:var(--soft);margin:0 0 24px}
+.count{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);flex-wrap:wrap;margin:0 0 26px}
+.count div{min-width:64px}
+.count b{display:block;font:600 clamp(32px,6vw,44px)/1 "Cormorant Garamond",Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums}
+.count small{font-size:13px;color:var(--soft)}
+.ctas{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:500 16px/1 Jost,sans-serif;text-decoration:none;cursor:pointer;border:1.5px solid var(--green);background:var(--green);color:var(--bg);transition:transform .15s}
+.btn.ghost{background:transparent;color:var(--green)}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.prog{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.prog li{display:grid;grid-template-columns:minmax(84px,max-content) minmax(0,1fr);gap:clamp(16px,4vw,48px);padding:20px 0;border-bottom:1px solid var(--line)}
+.prog time{font:600 clamp(28px,4vw,38px)/1 "Cormorant Garamond",Georgia,serif;color:var(--gold);white-space:nowrap}
+.prog p{color:var(--soft);margin:0}
+.alt{background:var(--blush)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.tile{background:var(--card);border:1px solid var(--line);padding:22px 22px 18px}
+.tile p:last-child{margin-bottom:0}
+.tile .k{color:var(--soft)}
+.icon{width:34px;height:34px;color:var(--gold);margin-bottom:8px}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center}
+.deep{background:var(--deep);color:#eef3ef}
+.deep h2{color:#fff}
+.deep .lede{color:#c6d6cb}
+.deep .btn{background:#f3ddd5;border-color:#f3ddd5;color:#2f4a3a}
+.plate{border:1px solid rgba(255,255,255,.25);padding:26px;text-align:center}
+.plate b{display:block;font:600 clamp(40px,7vw,64px)/1 "Cormorant Garamond",Georgia,serif;color:#f3ddd5}
+.plate small{color:#c6d6cb}
+.gifts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.rib dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;margin:12px 0 16px}
+.rib dt{color:var(--soft)}
+.rib dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.copied{font-size:14px;color:var(--green);margin-left:6px}
+.sample{font-size:13px;color:var(--soft);margin-top:16px}
+footer{background:var(--deep);color:#c6d6cb;text-align:center;padding:48px max(5vw,16px)}
+footer .names{font-size:clamp(44px,8vw,64px);color:#f3ddd5}
+footer .names span{color:#d9b26a}
+@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}nav a.l{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.leaf{animation:none!important}}
+.leaf{transform-box:fill-box;transform-origin:center bottom;animation:grow .9s ease-out both}
+@keyframes grow{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="mono" href="#accueil">P &amp; A</a>
+    <a class="l" href="#programme">Programme</a>
+    <a class="l" href="#infos">Infos pratiques</a>
+    <a class="l" href="#repas">Repas</a>
+    <a class="l" href="#cadeaux">Cadeaux</a>
+  </div>
+</nav>
+
+<header class="hero" id="accueil">
+  <div class="card">
+    <svg class="garland" id="garland" viewBox="0 0 620 170" role="img" aria-label="Guirlande d'eucalyptus"></svg>
+    <p class="pre">Nous avons la joie de vous inviter à notre mariage</p>
+    <h1 class="names">Pénélope <span>&amp;</span> Arthur</h1>
+    <p class="date">Samedi 12 juin 2027</p>
+    <p class="where">Domaine des Tilleuls · Saint-Émilion (33)</p>
+    <div class="count" id="count" aria-live="polite">
+      <div><b id="cd-d">–</b><small>jours</small></div>
+      <div><b id="cd-h">–</b><small>heures</small></div>
+      <div><b id="cd-m">–</b><small>minutes</small></div>
+    </div>
+    <div class="ctas">
+      <a class="btn" href="#repas">Choisir mon repas</a>
+      <a class="btn ghost" href="#cadeaux">Participer à la cagnotte</a>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="programme">
+  <div class="wrap">
+    <h2>Le programme</h2>
+    <p class="lede">Tout se passe au même endroit, sauf la cérémonie civile à la mairie.</p>
+    <ol class="prog">
+      <li><time>14h00</time><div><h3>Cérémonie civile</h3><p>Mairie de Saint-Émilion, place Pioceau. Merci d'arriver un quart d'heure en avance.</p></div></li>
+      <li><time>15h30</time><div><h3>Cérémonie laïque</h3><p>Dans le jardin du domaine, sous les tilleuls. Repli dans l'orangerie en cas de pluie.</p></div></li>
+      <li><time>17h00</time><div><h3>Vin d'honneur</h3><p>Cocktail, photos et jeux pour les enfants sur la pelouse.</p></div></li>
+      <li><time>20h00</time><div><h3>Dîner</h3><p>Dans l'orangerie, suivi des discours et de la pièce montée.</p></div></li>
+      <li><time>23h00</time><div><h3>Soirée dansante</h3><p>Jusqu'au bout de la nuit.</p></div></li>
+      <li><time>Dim. 11h</time><div><h3>Brunch du lendemain</h3><p>Pour celles et ceux qui restent, au bord de la piscine.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band alt" id="infos">
+  <div class="wrap">
+    <h2>Infos pratiques</h2>
+    <p class="lede">Tout ce qu'il faut savoir pour venir et profiter de la journée.</p>
+    <div class="grid">
+      <div class="tile">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <h3>Adresse</h3>
+        <p>Domaine des Tilleuls<br>12 chemin des Vignes, 33330 Saint-Émilion</p>
+        <p><a href="https://maps.google.com/?q=Saint-%C3%89milion">Ouvrir dans Google Maps</a></p>
+      </div>
+      <div class="tile">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="10" rx="3"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/><path d="M5 7l2-3h10l2 3"/></svg>
+        <h3>Accès et parking</h3>
+        <p>À 40 minutes de Bordeaux. Gare la plus proche : Libourne, à 10 minutes en taxi.</p>
+        <p class="k">Parking gratuit sur place, possibilité de laisser la voiture pour la nuit.</p>
+      </div>
+      <div class="tile">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>
+        <h3>Hébergement</h3>
+        <p>15 chambres au domaine, réservées en priorité à la famille. Liste de gîtes et hôtels proches sur demande.</p>
+        <p class="k">Pensez à réserver avant le 1er mars.</p>
+      </div>
+      <div class="tile">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3l3 2 3-2 4 3-2 4-2-1v12H9V9L7 10 5 6z"/></svg>
+        <h3>Tenue</h3>
+        <p>Chic et champêtre. La cérémonie a lieu sur l'herbe : on évite les talons fins.</p>
+      </div>
+      <div class="tile">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="7" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg>
+        <h3>Enfants</h3>
+        <p>Les enfants sont les bienvenus. Un espace jeux et une baby-sitter les attendent pendant le dîner.</p>
+      </div>
+      <div class="tile">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+        <h3>Contact</h3>
+        <p>Une question le jour J ? Appelez Julie, notre témoin.</p>
+        <p><a href="tel:+33600000000">06 00 00 00 00</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band deep" id="repas">
+  <div class="wrap split">
+    <div>
+      <h2>Vos préférences de repas</h2>
+      <p class="lede">Végétarien, sans gluten, allergie ou menu enfant : dites-nous tout via ce court formulaire, une réponse par invité.</p>
+      <a class="btn" href="https://forms.google.com/">Remplir le formulaire</a>
+    </div>
+    <div class="plate">
+      <small>Merci de répondre avant le</small>
+      <b>1er mai</b>
+      <small>2027</small>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="cadeaux">
+  <div class="wrap">
+    <h2>Cadeaux</h2>
+    <p class="lede">Votre présence est notre plus beau cadeau. Si vous souhaitez nous gâter, nous rêvons d'un voyage de noces au Japon.</p>
+    <div class="gifts">
+      <div class="tile">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M12 9v12M3 13h18M12 9C10 5 6 5 7 8s5 1 5 1 4 2 5-1-3-3-5 1"/></svg>
+        <h3>Cagnotte en ligne</h3>
+        <p>Le plus simple : participez en quelques clics, par carte bancaire.</p>
+        <a class="btn" href="https://www.leetchi.com/">Ouvrir la cagnotte</a>
+      </div>
+      <div class="tile rib">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>
+        <h3>Virement bancaire</h3>
+        <dl>
+          <dt>Titulaire</dt><dd>Pénélope et Arthur</dd>
+          <dt>IBAN</dt><dd id="iban">FR76 0000 0000 0000 0000 0000 000</dd>
+          <dt>BIC</dt><dd id="bic">XXXXFRPPXXX</dd>
+          <dt>Libellé</dt><dd>Mariage + votre prénom</dd>
+        </dl>
+        <button class="btn ghost" id="copy" type="button">Copier l'IBAN</button><span class="copied" id="copied" aria-live="polite"></span>
+      </div>
+    </div>
+    <p class="sample">Lieu, horaires, liens et coordonnées bancaires sont des exemples à remplacer.</p>
+  </div>
+</section>
+
+<footer>
+  <p class="names">Pénélope <span>&amp;</span> Arthur</p>
+  <p>Samedi 12 juin 2027 · Saint-Émilion</p>
+  <p>Une question ? <a href="mailto:penelope.arthur@example.com">penelope.arthur@example.com</a></p>
+</footer>
+
+<script>
+{
+  const WEDDING = new Date('2027-06-12T14:00:00+02:00');
+
+  // Guirlande : feuilles d'eucalyptus le long d'un arc
+  const g = document.getElementById('garland');
+  let seed = 7;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const shades = ['#2f4a3a','#4d6b57','#6f8f78','#93ad99'];
+  let out = '<defs><radialGradient id="lf" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>';
+  out += '<path d="M40 150 Q310 -10 580 150" fill="none" stroke="#7a6a4f" stroke-width="2" stroke-linecap="round"/>';
+  const N = 34;
+  for (let i = 0; i <= N; i++) {
+    const t = i / N;
+    const x = (1-t)**2*40 + 2*(1-t)*t*310 + t**2*580;
+    const y = (1-t)**2*150 + 2*(1-t)*t*(-10) + t**2*150;
+    const dx = 2*(1-t)*(310-40) + 2*t*(580-310);
+    const dy = 2*(1-t)*(-10-150) + 2*t*(150-(-10));
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    for (const side of [-1, 1]) {
+      const r = 9 + rnd() * 7;
+      const a = ang + side * (60 + rnd() * 30);
+      const c = shades[Math.floor(rnd() * shades.length)];
+      const delay = (t * 0.8).toFixed(2);
+      out += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a + 90).toFixed(1)})"><g class="leaf" style="animation-delay:${delay}s"><ellipse cx="0" cy="${-r}" rx="${(r*0.72).toFixed(1)}" ry="${r.toFixed(1)}" fill="${c}"/><ellipse cx="0" cy="${-r}" rx="${(r*0.72).toFixed(1)}" ry="${r.toFixed(1)}" fill="url(#lf)"/><line x1="0" y1="0" x2="0" y2="${(-r*1.7).toFixed(1)}" stroke="#fff" stroke-opacity=".25" stroke-width="1"/></g></g>`;
+    }
+  }
+  // Petites fleurs rose poudré
+  for (const t of [0.22, 0.5, 0.78]) {
+    const x = (1-t)**2*40 + 2*(1-t)*t*310 + t**2*580;
+    const y = (1-t)**2*150 + 2*(1-t)*t*(-10) + t**2*150;
+    out += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">`;
+    for (let k = 0; k < 5; k++) out += `<ellipse cx="0" cy="-7" rx="5" ry="8" fill="#e9bfb2" transform="rotate(${k*72})"/>`;
+    out += '<circle r="4" fill="#a87b32"/></g>';
+  }
+  g.innerHTML = out;
+
+  // Compte à rebours
+  const pad = n => String(n);
+  const tick = () => {
+    let ms = WEDDING - new Date();
+    if (ms <= 0) {
+      document.getElementById('count').textContent = 'C’est aujourd’hui, ou c’est déjà un beau souvenir !';
+      return;
+    }
+    const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+    const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+    const m = Math.floor(ms / 6e4);
+    document.getElementById('cd-d').textContent = pad(d);
+    document.getElementById('cd-h').textContent = pad(h);
+    document.getElementById('cd-m').textContent = pad(m);
+  };
+  tick();
+  const timer = setInterval(tick, 30000);
+
+  // Copier l'IBAN
+  const btn = document.getElementById('copy');
+  const msg = document.getElementById('copied');
+  btn.addEventListener('click', async () => {
+    const iban = document.getElementById('iban').textContent.replace(/\s/g, '');
+    try {
+      await navigator.clipboard.writeText(iban);
+      msg.textContent = 'IBAN copié';
+    } catch (e) {
+      const sel = window.getSelection(), range = document.createRange();
+      range.selectNodeContents(document.getElementById('iban'));
+      sel.removeAllRanges(); sel.addRange(range);
+      msg.textContent = 'IBAN sélectionné, copiez-le';
+    }
+    setTimeout(() => { msg.textContent = ''; }, 3000);
+  });
+}
+</script>
+</body>
+</html>
