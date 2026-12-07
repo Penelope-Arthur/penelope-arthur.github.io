@@ -121,7 +121,7 @@ footer p{color:var(--soft)}
     <a class="mono" href="#accueil">P <span class="et">&amp;</span> A</a>
     <a class="l" href="#programme">Programme</a>
     <a class="l" href="#infos">Infos pratiques</a>
-    <a class="l" href="#repas">Repas</a>
+    <a class="l" href="#repas">Questionnaire</a>
     <a class="l" href="#cadeaux">Cadeaux</a>
   </div>
 </nav>
@@ -215,9 +215,9 @@ footer p{color:var(--soft)}
 <section class="band green" id="repas">
   <div class="wrap">
     <div>
-      <h2>Préférences culinaires</h2>
-      <p class="lede">Pour que chacun se régale, dites-nous ce que vous mangez ou non. Le formulaire prend une minute.</p>
-      <a class="btn" id="formBtn" href="#repas">Remplir le formulaire</a>
+      <h2>Questionnaire obligatoire</h2>
+      <p class="lede">À remplir une fois par personne.</p>
+      <a class="btn" id="formBtn" href="https://docs.google.com/forms/d/e/1FAIpQLSfzPKH-TFtcSRITPpRTNxn7Mq94SSTcyL2piTAI8vh1PncdyQ/viewform?usp=header">Remplir le questionnaire</a>
     </div>
   </div>
 </section>
@@ -320,7 +320,7 @@ footer p{color:var(--soft)}
   document.querySelectorAll('.leafy').forEach(el => leafIO.observe(el));
 
   // Lien du formulaire Google (à renseigner)
-  const FORM_URL = '';
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSfzPKH-TFtcSRITPpRTNxn7Mq94SSTcyL2piTAI8vh1PncdyQ/viewform?usp=header';
   const fb = document.getElementById('formBtn');
   if (FORM_URL) fb.href = FORM_URL; else { fb.textContent = 'Formulaire bientôt en ligne'; fb.classList.add('off'); fb.setAttribute('aria-disabled', 'true'); }
 
