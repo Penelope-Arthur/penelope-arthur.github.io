@@ -71,6 +71,9 @@ nav a.l:hover,nav a.l:focus-visible{color:var(--sage)}
 .prog li{display:grid;grid-template-columns:minmax(92px,max-content) minmax(0,1fr);gap:clamp(18px,5vw,56px);align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line)}
 .prog li.day{display:block;padding:26px 0 6px;border-bottom:0;font:400 22px/1.2 Italiana,serif;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
 .prog li.day+li{border-top:0}
+.pin{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin:-6px 0 -6px 4px;vertical-align:middle;border-radius:50%;color:var(--sage);transition:background .15s}
+.pin:hover{background:color-mix(in srgb,var(--sage) 14%,transparent)}
+.pin svg{width:20px;height:20px}
 .prog time{font:400 clamp(36px,5vw,48px)/1 Italiana,serif;color:var(--sage);white-space:nowrap}
 .prog p{color:var(--soft);margin:0}
 .photo-band{padding:clamp(28px,5vw,64px) max(5vw,16px) clamp(40px,6vw,80px);display:grid;place-items:center}
@@ -156,7 +159,7 @@ footer p{color:var(--soft)}
     <p class="lede">Le programme détaillé du week-end.</p>
     <ol class="prog">
       <li class="day">Samedi 1er mai</li>
-      <li><time>16h00</time><div><h3>Cérémonie religieuse</h3><p>À l’église. Pensez à arriver un peu en avance.</p></div></li>
+      <li><time>16h00</time><div><h3>Cérémonie religieuse <a class="pin" href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau%20d%27Hermival%202686%20route%20de%20Cormeilles%2014100%20Hermival-les-Vaux" aria-label="Voir l’adresse sur Google Maps" title="Voir l’adresse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a></h3><p>Dans la chapelle, qui se trouve dans l’enceinte du château. Pensez à arriver un peu en avance.</p></div></li>
       <li><time>17h00</time><div><h3>Jeux et photos</h3><p>Au château, pour s’amuser et immortaliser la journée.</p></div></li>
       <li><time>18h00</time><div><h3>Cocktail</h3><p>Au Château d’Hermival, dans le parc.</p></div></li>
       <li><time>20h00</time><div><h3>Dîner</h3><p>Au château, suivi de la soirée.</p></div></li>
